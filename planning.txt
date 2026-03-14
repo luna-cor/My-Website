@@ -1,0 +1,20 @@
+•Home Page (index.html) (5 points):
+    •✅A clear and descriptive main heading (e.g., “Welcome to My Website” or “About Me”).
+    •✅A short introduction about yourself or your chosen topic (at least 200 words).
+    •✅At least one image (e.g., a personal photo or an image representing your interests).
+•Second Page (or additional pages) (5 points):
+    •✅Descriptive text that expands on the topic (at least 200 words).
+    •✅At least one image relevant to the content.
+    •✅A list (ordered or unordered) related to the topic.
+    •✅A heading that is smaller than the main heading on the Home Page.
+•Contact Information (2 points):
+    •✅Include a contact section (on any page) with links to your email and/or social media
+•Navigation (3 points):
+    •✅Provide clear navigation links between pages (e.g., a header menu or internal links) 
+     so users can easily move between the Home Page and additional page(s).
+
+•Style your website using custom CSS. In addition to basic styling, you must implement 
+ at least three of the following customizations:
+    •✅Custom fonts or typography.
+    •✅A cohesive color scheme for backgrounds, text, or links.
+    •✅Custom margins, padding, or layout adjustments (e.g., spacing, alignment, or page structure).
