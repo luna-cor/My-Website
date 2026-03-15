@@ -17,20 +17,29 @@ cars.then(function(data) {
         .attr("height", height)
         .style('background', '#e9f7f2');
 
+        //.scaleBand() converts a set of ordinal values into ranges of numbers
     const x0 = d3.scaleBand()
+      // ... is used to split a list to pass its individual values as parameters to a function
+      // Set creates a set of unique values (so in this case is used to identify all the unique
+      //  values in the body style column)   
+      // => is used as like a shorthand for a function/conversion  
       .domain([...new Set(data.map(d => d["body-style"]))])
-      .range([margin.left, width - margin.right])
-      .padding(0.2);
+      .range([margin.left, width - margin.right]) //specifying the range the output can be in
+      .padding(0.2); //specifying a gap between them 
 
+      // same general idea, but for the second column
+      // also instead of the full width of the plot space, it goes from 0 to the bandwidth of x1
     const x1 = d3.scaleBand()
       .domain([...new Set(data.map(d => d["drive-wheels"]))])
       .range([0, x0.bandwidth()])
       .padding(0.05);
 
+      // scaling the y values (numeric to numeric) 
     const y = d3.scaleLinear()
       .domain([0, d3.max(data, d => d.price)])
       .range([height - margin.bottom, margin.top]);
 
+      // assigning the distinct colors to each of the distinct drive-wheel values 
     const color = d3.scaleOrdinal()
       .domain([...new Set(data.map(d => d["drive-wheels"]))])
       .range(["#1f77b4", "#ff7f0e"]);    
@@ -51,13 +60,18 @@ cars.then(function(data) {
       .data(data)
       .enter()
       .append("g")
-      .attr("transform", d => `translate(${x0(d["body-style"])},0)`);
+      .attr("transform", d => `translate(${x0(d["body-style"])},0)`); 
+      // I'm not fully sure I understand this, but I think it translates each general group
+      // area based on x0 
 
   // Draw bars
     barGroups.append("rect")
-      .attr("x", d => x1(d["drive-wheels"]))
+      //modifying the group area based on the drive-wheels to form the separate grouped columns
+      .attr("x", d => x1(d["drive-wheels"])) 
+      // transforming the y position (of the top of the rectangle) to the relevant height
       .attr("y", d => y(d.price))
       .attr("width", x1.bandwidth())
+      // calculating the height so that it reaches from the top of the bar to the bottom axis 
       .attr("height", d => height - margin.bottom - y(d.price))
       .attr("fill", d => color(d["drive-wheels"]));
 
