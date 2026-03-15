@@ -64,6 +64,9 @@ cars.then(function(data) {
       // I'm not fully sure I understand this, but I think it translates each general group
       // area based on x0 
 
+    // creating a tooltip variable to render on mouseover 
+    var tooltip = d3.select("#chart").append("text");
+
   // Draw bars
     barGroups.append("rect")
       //modifying the group area based on the drive-wheels to form the separate grouped columns
@@ -73,7 +76,14 @@ cars.then(function(data) {
       .attr("width", x1.bandwidth())
       // calculating the height so that it reaches from the top of the bar to the bottom axis 
       .attr("height", d => height - margin.bottom - y(d.price))
-      .attr("fill", d => color(d["drive-wheels"]));
+      .attr("fill", d => color(d["drive-wheels"]))
+      .on("mouseover", function(event, d){   // adding the tooltip on mouseover
+        //writing the text (rounded to 2 decimal places)
+        tooltip.text(`$${Math.round(d.price*100)/100}`)
+      }).on("mouseleave", function(event, d){ //removing the tooltip on mouseleave
+        tooltip.text("")
+      })
+      ;
 
     const legend = svg.append("g")
       .attr("transform", `translate(${width - 70}, ${margin.top})`);
